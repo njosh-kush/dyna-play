@@ -1,0 +1,792 @@
+/* =========================================
+   DYNASTY PLAYER - STYLES
+   How to edit:
+   1. Find the section by its title
+   2. Change one line at a time
+   3. Save and Preview
+========================================= */
+
+/* -----------------------------------------
+   1. BASE - Whole app background
+----------------------------------------- */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #08080c;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  padding-bottom: 200px;
+  transition: 0.3s;
+}
+
+/* Light mode - when you tap sun/moon */
+body.light {
+  background: #f6f6f8;
+  color: #111;
+}
+
+/* -----------------------------------------
+   2. TOP HEADER - Logo + Sun/Moon button
+----------------------------------------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 6px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: inherit;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  background: linear-gradient(90deg, #1DB954, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mode-btn {
+  background: #1c1c22;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.mode-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+body.light .mode-btn {
+  background: #e8e8ec;
+  color: #111;
+  box-shadow: none;
+}
+
+/* -----------------------------------------
+   3. BOTTOM NAV - Music / Video / Favs / Data
+----------------------------------------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(16, 16, 20, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #222;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  display: flex;
+}
+
+body.light .bottom-nav {
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 6px 2px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-item.active {
+  color: #1DB954;
+}
+
+.nav-item svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* -----------------------------------------
+   4. CONTENT - The main area
+----------------------------------------- */
+.container {
+  padding: 14px 18px;
+}
+
+/* -----------------------------------------
+   5. SEARCH + INPUTS
+----------------------------------------- */
+.search {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: none;
+  background: #1a1a20;
+  color: white;
+  font-size: 15px;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+body.light .search {
+  background: #ececef;
+  color: #111;
+}
+
+.search:focus {
+  border: 1px solid #1DB954;
+}
+
+select,
+input[type=text] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: none;
+  background: #1a1a20;
+  color: white;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+body.light select,
+body.light input[type=text] {
+  background: #ececef;
+  color: #111;
+}
+
+/* -----------------------------------------
+   6. SONG / VIDEO CARDS - The list items
+----------------------------------------- */
+.card {
+  display: flex;
+  background: linear-gradient(145deg, #17171d, #101014);
+  padding: 10px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+body.light .card {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card img {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #333;
+  flex-shrink: 0;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-info b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+
+.card-info small {
+  color: #aaa;
+}
+
+/* -----------------------------------------
+   7. SMALL ROUND BUTTONS - Play / Heart / Trash
+----------------------------------------- */
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1DB954, #00c2ff);
+  color: #000;
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.35);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Trash button */
+.icon-btn.ghost {
+  background: #26262e;
+  color: #ff5a5a;
+  box-shadow: none;
+}
+
+/* Heart button - off */
+.icon-btn.fav {
+  background: #26262e;
+  color: #888;
+  box-shadow: none;
+  transition: 0.2s;
+}
+
+/* Heart button - on (liked) */
+.icon-btn.fav.on {
+  background: linear-gradient(135deg, #ff2d55, #ff6a00);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 45, 85, 0.4);
+  transform: scale(1.05);
+}
+
+body.light .icon-btn.ghost,
+body.light .icon-btn.fav {
+  background: #eee;
+}
+
+/* -----------------------------------------
+   8. PLAYER BAR - Floating player at bottom
+----------------------------------------- */
+.player {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 78px;
+  z-index: 15;
+  background: rgba(22, 22, 28, 0.96);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  border: 1px solid #26262e;
+}
+
+body.light .player {
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid #eee;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.player-title {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress {
+  width: 100%;
+  accent-color: #1DB954;
+  margin: 10px 0 4px;
+}
+
+/* -----------------------------------------
+   9. PLAYER CONTROLS - Prev / Play / Next / Shuffle
+----------------------------------------- */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ctl {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #2a2a33;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ctl svg {
+  width: 22px;
+  height: 22px;
+}
+
+body.light .ctl {
+  background: #eee;
+  color: #111;
+}
+
+/* Big Play button */
+.ctl.main {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #1DB954, #00e5ff);
+  color: #000;
+  box-shadow: 0 8px 20px rgba(29, 185, 84, 0.45);
+}
+
+.ctl.main svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* When Shuffle / Repeat is ON */
+.ctl.active-mode {
+  background: linear-gradient(135deg, #1DB954, #00e5ff);
+  color: #000;
+  box-shadow: 0 4px 14px rgba(29, 185, 84, 0.4);
+}
+
+/* When Shuffle / Repeat is OFF - faded */
+.ctl.dim {
+  opacity: 0.4;
+}
+
+.ctl.small {
+  width: 40px;
+  height: 40px;
+}
+
+.ctl.small svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* -----------------------------------------
+   10. ADD / CLEAR BUTTONS
+----------------------------------------- */
+.local-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(145deg, #1c1c24, #14141a);
+  padding: 15px;
+  text-align: center;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  border: 1px dashed #1DB954;
+  font-weight: 600;
+}
+
+.clear-btn {
+  display: block;
+  width: 100%;
+  background: #222;
+  color: #ff5a5a;
+  padding: 12px;
+  text-align: center;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  border: none;
+}
+
+/* -----------------------------------------
+   11. DATABASE BOX + STORAGE BAR
+----------------------------------------- */
+.db-box {
+  background: #16161c;
+  padding: 14px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+
+body.light .db-box {
+  background: #fff;
+}
+
+.db-bar {
+  height: 10px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.db-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1DB954, #00e5ff);
+  width: 0%;
+}
+
+.small {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* -----------------------------------------
+   12. EQUALIZER - Little dancing bars
+----------------------------------------- */
+.eq {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.eq span {
+  width: 4px;
+  background: linear-gradient(#1DB954, #00e5ff);
+  height: 5px;
+  border-radius: 2px;
+}
+
+.playing .eq span {
+  animation: eq 0.6s infinite alternate;
+}
+
+.eq span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.eq span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.eq span:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+@keyframes eq {
+  from {
+    height: 5px;
+  }
+  to {
+    height: 18px;
+  }
+}
+
+/* -----------------------------------------
+   13. NOW PLAYING SCREEN - Big full screen
+----------------------------------------- */
+#nowScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #14141a, #08080c);
+  color: white;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px;
+  overflow: auto;
+}
+
+body.light #nowScreen {
+  background: linear-gradient(180deg, #fff, #f0f0f3);
+  color: #111;
+}
+
+#nowScreen img {
+  width: min(75vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  object-fit: cover;
+  margin: 16px 0;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.big-eq {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 40px;
+  margin: 10px;
+}
+
+.big-eq span {
+  width: 8px;
+  background: linear-gradient(#1DB954, #00e5ff);
+  border-radius: 4px;
+  height: 10px;
+}
+
+.playing #nowScreen .big-eq span {
+  animation: eq2 0.5s infinite alternate;
+}
+
+.playing #nowScreen .big-eq span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.playing #nowScreen .big-eq span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.playing #nowScreen .big-eq span:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+.playing #nowScreen .big-eq span:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+@keyframes eq2 {
+  from {
+    height: 10px;
+  }
+  to {
+    height: 40px;
+  }
+}
+
+#lyricsBox {
+  width: 100%;
+  min-height: 110px;
+  background: #1c1c24;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+body.light #lyricsBox {
+  background: #ececef;
+  color: #111;
+}
+
+.close-btn {
+  align-self: flex-end;
+  background: #26262e;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+}
+
+/* -----------------------------------------
+   14. AUTO-ROTATE ROW + FULLSCREEN VIDEO
+----------------------------------------- */
+.rotate-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #1c1c24;
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+body.light .rotate-row {
+  background: #fff;
+}
+
+.rotate-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: #1DB954;
+}
+
+video:fullscreen {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+}
+
+/* SETTINGS */
+.set-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#1a1a1a;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+body.light .set-row{
+  background:#eee;
+}
+
+.set-row small{
+  color:#888;
+}
+
+.switch{
+  position:relative;
+  width:50px;
+  height:26px;
+  display:inline-block;
+  flex-shrink:0;
+}
+
+.switch input{
+  display:none;
+}
+
+.slider{
+  position:absolute;
+  inset:0;
+  background:#333;
+  border-radius:20px;
+  transition:.2s;
+  cursor:pointer!important;
+}
+
+.slider:before{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  left:3px;
+  top:3px;
+  background:#fff;
+  border-radius:50%;
+  transition:.2s;
+}
+
+.switch input:checked + .slider{
+  background:#ff2d55;
+}
+
+.switch input:checked + .slider:before{
+  transform:translateX(24px);
+}
+
+/* HIDE THUMBNAILS */
+body.no-thumbs .card img{
+  display:none;
+}
+
+/* FLOATING BUTTON */
+#floatPlayBtn{
+  position:fixed;
+  right:16px;
+  bottom:95px;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#ff2d55;
+  color:#fff;
+  font-size:20px;
+  border:none;
+  z-index:999;
+  box-shadow:0 4px 15px rgba(0,0,0,.4);
+  display:none;
+}
+body.show-float #floatPlayBtn{
+  display:block;
+}
+
+/* PLAYBACK SETTINGS */
+.set-box{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  background:#1a1a1a;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+  
+}
+body.light .set-box{
+  background:#eee;
+  
+}
+.set-box label{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-size:14px;
+  
+}
+.set-select{
+  background:#333;
+  color:#fff;
+  border:none;
+  padding:8px;
+  border-radius:8px;
+  max-width:160px;
+  
+}
+body.light .set-select{
+  background:#0F5117;
+  color:#000;
+  
+}
+#videoOverlay{
+  position:fixed;
+  top:8px;
+  left:10px;
+  z-index:1000;
+  color:#fff;
+  font-size:12px;
+  text-shadow:0 1px 3px #3A5E9EB0;
+  display:none;
+  gap:10px;
+  
+}
+body.playing-video #videoOverlay{
+  display:flex;
+  
+}
+
+/* FIX SETTINGS LAYOUT - FORCE VERTICAL */
+#settingsTab{
+  width:100% !important;
+  max-width:100% !important;
+  flex-direction:column !important;
+  overflow-x:hidden !important;
+  box-sizing:border-box;
+  padding:0 12px 120px 12px;
+}
+#settingsTab > *{
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box;
+  flex:none !important;
+}
+.set-row{
+  flex-wrap:wrap !important;
+  gap:10px;
+  width:100% !important;
+  box-sizing:border-box;
+}
+.set-row > div{
+  flex:1;
+  min-width:150px;
+}
+.set-select{
+  max-width:100% !important;
+  width:140px;
+}
+.set-box{
+  width:100% !important;
+  box-sizing:border-box;
+}
