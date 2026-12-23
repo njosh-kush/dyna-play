@@ -8,194 +8,159 @@
 <script src="dyna-db.js"></script>
 </head>
 <body>
+  
+  <div id="splash">
+  <img src="logo.jpg" alt="Dyna Play">
+</div>
+<style>
+  #splash{ position:fixed; inset:0; z-index:20000; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 40%, #0b5a2a, #010f08 75%);
+    animation:splashOut .5s ease 2s forwards; }
+  #splash img{ width:min(68vw,300px); border-radius:22%; box-shadow:0 20px 60px rgba(0,0,0,.55);
+    animation:logoIn .8s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes logoIn{ from{ opacity:0; transform:scale(.6); } to{ opacity:1; transform:scale(1); } }
+  @keyframes splashOut{ to{ opacity:0; visibility:hidden; } }
+</style>
+
+<!-- TOP HEADER -->
 <div class="app-header">
-<div class="logo">Dyna Play<span>•</span></div>
-<div style="display:flex;gap:8px;align-items:center"><span id="storageMini" class="small"></span><button class="mode-btn" id="modeBtn"></button></div>
+  <div class="logo">Dyna<span>Player</span></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span id="storageMini" class="small"></span>
+    <button class="mode-btn" id="modeBtn">🌙</button>
+  </div>
 </div>
 
-<div class="container" id="musicTab">
-<input type="text" id="musicSearch" class="search" placeholder="Search music...">
-<select id="musicFilter"><option value="all">All Music</option><option value="fav">Favourites Only</option><option value="local">My Phone Only</option><option value="online">Online Only</option></select>
-<label class="local-btn">＋ Add Music From Phone<input type="file" id="localMusic" accept="audio/*" multiple hidden></label>
-<div id="musicList">
-  <!-- RECENTLY PLAYED - will show in Music tab -->
-<div id="recentWrap" style="display:none">
-  <h4 style="margin:15px 0 5px">Recently Played</h4>
-  <div id="recentList"></div>
-</div>
-</div>
+<!-- PILLS - Arc Style -->
+<div class="arc-pills">
+  <button class="pill">👑 Premium</button>
+  <button class="pill active">🆕 Recently Added</button>
+  <button class="pill">≡ Playlists</button>
+  <button class="pill">🕒 Recently Played</button>
+  <button class="pill">🔗 Stream</button>
 </div>
 
-<div class="container" id="videoTab" style="display:none">
-<input type="text" id="videoSearch" class="search" placeholder="Search video...">
-<label class="rotate-row"><input type="checkbox" id="autoRotate" checked> Auto-Rotate Video to Landscape</label>
-<label class="local-btn">＋ Add Video From Phone<input type="file" id="localVideo" accept="video/*" multiple hidden></label>
-<div id="videoList"></div>
+<!-- HOME TAB -->
+<div class="container" id="homeTab">
+  <h2 id="homeGreeting" style="margin:4px 0 2px">Welcome back 👋</h2>
+  <p class="small" id="homeStats" style="color:#aaa;margin:0 0 12px"></p>
+  <div class="arc-subbar"><span>All folders ▾</span><div><button class="h-icon small">☰</button><button class="h-icon small">⇅</button></div></div>
+  <div class="dash-grid">
+    <div class="dash-card" id="dashMusic"><div class="dash-ico" style="background:#1db95433">🎵</div><div><b>Music</b><br><small id="dashMusicCount" class="small" style="color:#aaa">0 songs</small></div></div>
+    <div class="dash-card" id="dashVideo"><div class="dash-ico" style="background:#ff525233">🎬</div><div><b>Videos</b><br><small id="dashVideoCount" class="small" style="color:#aaa">0 videos</small></div></div>
+    <div class="dash-card" id="dashFav"><div class="dash-ico" style="background:#e91e6333">❤️</div><div><b>Favourites</b><br><small id="dashFavCount" class="small" style="color:#aaa">0 items</small></div></div>
+    <div class="dash-card" id="dashPlay"><div class="dash-ico" style="background:#4285f433">▶️</div><div><b>Continue</b><br><small id="dashLastPlayed" class="small" style="color:#aaa">Nothing yet</small></div></div>
+  </div>
+  <div id="folderList"></div>
+  <div id="homeRecentWrap"><h4 style="margin:18px 0 5px">Jump Back In</h4><div id="homeRecentList"></div></div>
+  <p class="small" style="color:#777;margin-top:14px">💡 Swipe left / right anywhere to switch pages</p>
 </div>
 
-<div class="container" id="favTab" style="display:none">
-<h3 style="margin:4px 0">Favourites</h3>
-<div id="favList"></div>
-<h3 style="margin:14px 0 6px">Playlists</h3>
-<input type="text" id="newPlaylistName" placeholder="New playlist name...">
-<button class="local-btn" id="createPlaylistBtn" style="border-style:solid">＋ Create Playlist</button>
-<div id="playlistList"></div>
+<!-- LIBRARY TAB -->
+<div class="container" id="libraryTab" style="display:none">
+  <div class="lib-subnav">
+    <button class="subitem active" data-sub="music">🎵 Music</button>
+    <button class="subitem" data-sub="video">🎬 Video</button>
+    <button class="subitem" data-sub="fav">❤️ Favs</button>
+    <button class="subitem" data-sub="pl">📋 Playlists</button>
+    <button class="subitem" data-sub="db">🗄️ Storage</button>
+  </div>
+  <div id="libMusic">
+    <input type="text" id="musicSearch" class="search" placeholder="Search music...">
+    <select id="musicFilter"><option value="all">All Music</option><option value="fav">Favourites Only</option><option value="local">My Phone Only</option><option value="online">Online Only</option></select>
+    <label class="local-btn">＋ Add Music From Phone<input type="file" id="localMusic" accept="audio/*" multiple hidden></label>
+    <div id="musicList"></div>
+    <div id="recentWrap" style="display:none"><h4 style="margin:15px 0 5px">Recently Played</h4><div id="recentList"></div></div>
+  </div>
+  <div id="libVideo" style="display:none">
+    <input type="text" id="videoSearch" class="search" placeholder="Search video...">
+    <label class="rotate-row"><input type="checkbox" id="autoRotate" checked> Auto-Rotate Video to Landscape</label>
+    <label class="local-btn">＋ Add Video From Phone<input type="file" id="localVideo" accept="video/*" multiple hidden></label>
+    <div id="videoList"></div>
+  </div>
+  <div id="libFav" style="display:none"><h3 style="margin:4px 0">Favourites</h3><div id="favList"></div></div>
+  <div id="libPl" style="display:none"><h3 style="margin:4px 0">Playlists</h3><input type="text" id="newPlaylistName" placeholder="New playlist name..."><button class="local-btn" id="createPlaylistBtn" style="border-style:solid">＋ Create Playlist</button><div id="playlistList"></div></div>
+  <div id="libDb" style="display:none">
+    <div class="db-box"><b>Dyna Database</b><br><span class="small" id="dbStats">Loading...</span><div class="db-bar"><div class="db-fill" id="dbFill"></div></div><br><button class="local-btn" id="exportBtn">Export Backup</button><label class="local-btn">Import Backup<input type="file" id="importFile" accept=".json" hidden></label><button class="clear-btn" id="clearMusic">Clear Saved Music</button><button class="clear-btn" id="clearVideo">Clear Saved Videos</button><button class="clear-btn" id="clearAll">Clear EVERYTHING</button></div>
+    <div class="db-box"><b>How it works</b><br><span class="small">Files are saved in IndexedDB. They stay even if you close the tab.</span></div>
+  </div>
 </div>
 
-<div class="container" id="dbTab" style="display:none">
-<div class="db-box">
-<b>Dyna Database</b><br>
-<span class="small" id="dbStats">Loading...</span>
-<div class="db-bar"><div class="db-fill" id="dbFill"></div></div><br>
-<button class="local-btn" id="exportBtn">Export Backup</button>
-<label class="local-btn">Import Backup<input type="file" id="importFile" accept=".json" hidden></label>
-<button class="clear-btn" id="clearMusic">Clear Saved Music</button>
-<button class="clear-btn" id="clearVideo">Clear Saved Videos</button>
-<button class="clear-btn" id="clearAll">Clear EVERYTHING</button>
+<!-- SEARCH TAB -->
+<div class="container" id="searchTab" style="display:none">
+  <h3 style="margin:4px 0 10px">Search Everything</h3>
+  <input type="text" id="globalSearch" class="search" placeholder="songs, videos, playlists...">
+  <div id="searchResults"><p style="color:#888;text-align:center;margin-top:40px">Type to search across your whole library</p></div>
 </div>
-<div class="db-box"><b>How it works</b><br><span class="small">Files are saved in dyna-db.js + IndexedDB. They stay even if you close the tab.</span></div>
-</div>
+
 <!-- SETTINGS TAB -->
 <div id="settingsTab" style="display:none">
   <h3 style="margin:10px 0 5px">Display</h3>
-
+  <div class="set-row"><div><b>Appearance</b><br><small>Light mode on / Dark mode off</small></div><label class="switch"><input type="checkbox" id="setAppearance"><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Show Recently Played</b><br><small>Show list on Home</small></div><label class="switch"><input type="checkbox" id="setRecent" checked><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Show Thumbnails</b><br><small>Show cover images in lists</small></div><label class="switch"><input type="checkbox" id="setThumbs" checked><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Floating Play Button</b><br><small>Show mini play button on screen</small></div><label class="switch"><input type="checkbox" id="setFloat" checked><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Gesture Controls</b><br><small>Swipes + double-tap seeking</small></div><label class="switch"><input type="checkbox" id="setGestures" checked><span class="slider"></span></label></div>
+  <h3 style="margin:15px 0 5px">Playback</h3>
+  <div class="set-row"><div><b>Resume Playback</b><br><small>What to do when you reopen a song</small></div></div>
+  <div class="set-box"><label><input type="radio" name="resumeMode" value="start"> Always start over</label><label><input type="radio" name="resumeMode" value="resume" checked> Always resume playback</label><label><input type="radio" name="resumeMode" value="ask"> Ask every time</label></div>
+  <div class="set-row"><div><b>Remember Brightness</b><br><small>Keep last brightness for videos</small></div><label class="switch"><input type="checkbox" id="setBrightness"><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Remember Background Play</b><br><small>Keep playing when app is in background</small></div><label class="switch"><input type="checkbox" id="setBgPlay"><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Remember Aspect Ratio</b><br><small>Keep last video fit</small></div><label class="switch"><input type="checkbox" id="setAspectMem" checked><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Remember Speed</b><br><small>Keep last speed for music + video</small></div><label class="switch"><input type="checkbox" id="setSpeedMem" checked><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Default Screen Orientation</b></div><select id="setOrientation" class="set-select"><option value="auto">Auto rotate (sensor)</option><option value="landscape">Landscape</option><option value="portrait">Portrait</option><option value="video">Auto rotate (video orientation)</option></select></div>
+  <div class="set-row"><div><b>Fast Forward / Rewind Time</b></div><select id="setSeekTime" class="set-select"><option value="5">5 sec</option><option value="10" selected>10 sec</option><option value="15">15 sec</option><option value="30">30 sec</option><option value="36">36 sec</option><option value="45">45 sec</option><option value="55">55 sec</option><option value="60">60 sec</option></select></div>
+  <div class="set-row"><div><b>Playback Speed</b></div><select id="setSpeed" class="set-select"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></div>
+  <div class="set-row"><div><b>Video Brightness</b></div><input type="range" id="setBrightVal" min="50" max="100" value="100" style="width:120px"></div>
   <div class="set-row">
-    <div><b>Appearance</b><br><small>Light mode on / Dark mode off</small></div>
-    <label class="switch"><input type="checkbox" id="setAppearance"><span class="slider"></span></label>
-  </div>
-
-  <div class="set-row">
-    <div><b>Show Recently Played</b><br><small>Show list at top of Music</small></div>
-    <label class="switch"><input type="checkbox" id="setRecent" checked><span class="slider"></span></label>
-  </div>
-
-  <div class="set-row">
-    <div><b>Show Thumbnails</b><br><small>Show cover images in lists</small></div>
-    <label class="switch"><input type="checkbox" id="setThumbs" checked><span class="slider"></span></label>
-  </div>
-
-  <div class="set-row">
-    <div><b>Floating Play Button</b><br><small>Show mini play button on screen</small></div>
-    <h3 style="margin:15px 0 5px">Playback</h3>
-
-<!-- 1 RESUME -->
-<div class="set-row"><div><b>Resume Playback</b><br><small>What to do when you reopen a song</small></div></div>
-<div class="set-box">
-  <label><input type="radio" name="resumeMode" value="start"> Always start over</label>
-  <label><input type="radio" name="resumeMode" value="resume" checked> Always resume playback</label>
-  <label><input type="radio" name="resumeMode" value="ask"> Ask every time</label>
-</div>
-
-<!-- 2-5 REMEMBER TOGGLES -->
-<div class="set-row"><div><b>Remember Brightness</b><br><small>Keep last brightness for videos</small></div><label class="switch"><input type="checkbox" id="setBrightness"><span class="slider"></span></label></div>
-<div class="set-row"><div><b>Remember Background Play</b><br><small>Keep playing when app is in background</small></div><label class="switch"><input type="checkbox" id="setBgPlay"><span class="slider"></span></label></div>
-<div class="set-row"><div><b>Remember Aspect Ratio</b><br><small>Keep last video fit</small></div><label class="switch"><input type="checkbox" id="setAspectMem" checked><span class="slider"></span></label></div>
-<div class="set-row"><div><b>Remember Speed</b><br><small>Keep last speed for music + video</small></div><label class="switch"><input type="checkbox" id="setSpeedMem" checked><span class="slider"></span></label></div>
-
-<!-- 6 ORIENTATION -->
-<div class="set-row"><div><b>Default Screen Orientation</b></div>
-<select id="setOrientation" class="set-select">
-  <option value="auto">Auto rotate (sensor)</option>
-  <option value="landscape">Landscape</option>
-  <option value="portrait">Portrait</option>
-  <option value="video">Auto rotate (video orientation)</option>
-</select></div>
-
-<!-- 7 FF / RW -->
-<div class="set-row"><div><b>Fast Forward / Rewind Time</b></div>
-<select id="setSeekTime" class="set-select">
-  <option value="5">5 sec</option>
-  <option value="10" selected>10 sec</option>
-  <option value="15">15 sec</option>
-  <option value="30">30 sec</option>
-  <option value="36">36 sec</option>
-  <option value="45">45 sec</option>
-  <option value="55">55 sec</option>
-  <option value="60">60 sec</option>
-</select></div>
-
-<!-- SPEED + BRIGHTNESS + ASPECT VALUES -->
-<div class="set-row"><div><b>Playback Speed</b></div>
-<select id="setSpeed" class="set-select">
-  <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option>
-</select></div>
-<div class="set-row"><div><b>Video Brightness</b></div>
-<input type="range" id="setBrightVal" min="50" max="100" value="100" style="width:120px"></div>
-<div class="set-row"><div><b>Aspect Ratio</b></div>
+<div><b>Aspect Ratio</b></div>
 <select id="setAspect" class="set-select">
-  <option value="contain">Fit (contain)</option><option value="cover">Fill (cover)</option><option value="fill">Stretch (fill)</option>
-</select></div>
-
-<!-- 8 AUTO PIP -->
-<div class="set-row"><div><b>Enable Auto PiP</b><br><small>Mini video when you leave app</small></div><label class="switch"><input type="checkbox" id="setPip"><span class="slider"></span></label></div>
-
-<!-- 9 DISPLAY DURING PLAYBACK -->
-<div class="set-row"><div><b>Display During Video Playback</b><br><small>What to show on top of video</small></div></div>
-<div class="set-box">
-  <label><input type="checkbox" id="setShowClock" checked> Clock</label>
-  <label><input type="checkbox" id="setShowBattery"> Battery percentage</label>
-  <label><input type="checkbox" id="setShowNetwork"> Network including WiFi</label>
-  <label><input type="checkbox" id="setShowNotif"> Notifications</label>
+<option value="contain">Fit screen</option>
+<option value="cover">Fill screen (crop)</option>
+<option value="fill">Stretch</option>
+<option value="16:9">16:9 Widescreen</option>
+<option value="4:3">4:3 Classic</option>
+<option value="1:1">1:1 Square</option>
+<option value="21:9">21:9 Ultra-wide</option>
+</select>
 </div>
-<div id="videoOverlay"><span id="ovClock"></span> <span id="ovBattery"></span> <span id="ovNetwork"></span></div>
-
-<!-- 10 LOCK SCREEN -->
-<div class="set-row"><div><b>Lock Screen Magazine</b><br><small>Show cover + controls on lock screen</small></div><label class="switch"><input type="checkbox" id="setLockMag" checked><span class="slider"></span></label></div>
-    <label class="switch"><input type="checkbox" id="setFloat" checked><span class="slider"></span></label>
-  </div>
-</div>
+  <div class="set-row"><div><b>Enable Auto PiP</b><br><small>Mini video when you leave app</small></div><label class="switch"><input type="checkbox" id="setPip"><span class="slider"></span></label></div>
+  <div class="set-row"><div><b>Display During Video Playback</b><br><small>What to show on top of video</small></div></div>
+  <div class="set-box"><label><input type="checkbox" id="setShowClock" checked> Clock</label><label><input type="checkbox" id="setShowBattery"> Battery percentage</label><label><input type="checkbox" id="setShowNetwork"> Network including WiFi</label><label><input type="checkbox" id="setShowNotif"> Notifications</label></div>
+  <div id="videoOverlay"><span id="ovClock"></span> <span id="ovBattery"></span> <span id="ovNetwork"></span></div>
+  <div class="set-row"><div><b>Lock Screen Magazine</b><br><small>Show cover + controls on lock screen</small></div><label class="switch"><input type="checkbox" id="setLockMag" checked><span class="slider"></span></label></div>
 </div>
 
-<!-- RECENTLY PLAYED - will show in Music tab -->
-<div id="recentWrap" style="display:none">
-  <h4 style="margin:15px 0 5px">Recently Played</h4>
-  <div id="recentList"></div>
-</div>
-
-<!-- FLOATING PLAY BUTTON -->
 <button id="floatPlayBtn">▶</button>
 
 <div class="player" id="playerBar">
 <div class="player-row"><span class="player-title" id="nowPlaying">No song selected</span><div class="eq"><span></span><span></span><span></span><span></span></div></div>
 <audio id="audioPlayer" style="width:100%;display:none"></audio>
-<video id="videoPlayer" style="width:100%;display:none"></video>
+<div id="videoWrap"><video id="videoPlayer" playsinline controls></video><button id="fsBtn" class="fs-btn" type="button">⛶</button><button id="fsExitBtn" class="fs-btn" type="button" style="display:none">✕</button></div>
 <input type="range" id="progress" class="progress" value="0" min="0" max="100">
-<div class="controls">
-  <button id="rewBtn" class="ctrl-btn">⏪</button>
-<button class="ctl small" id="prevBtn" title="Previous"></button>
-<button class="ctl main" id="playBtn" title="Play / Pause"></button>
-<button class="ctl small" id="nextBtn" title="Next"></button>
-<button id="ffBtn" class="ctrl-btn">⏩</button>
-</div>
-<div class="controls" style="gap:16px">
-<button class="ctl small" id="shuffleBtn" title="Shuffle"></button>
-<button class="ctl small" id="repeatBtn" title="Repeat"></button>
-<button class="ctl small" id="rotateBtn" title="Rotate Video"></button>
-</div>
+<div class="controls"><button id="rewBtn" class="ctrl-btn" type="button">⏪</button><button class="ctl small" id="prevBtn" title="Previous" type="button">⏮</button><button class="ctl main" id="playBtn" title="Play / Pause" type="button">▶</button><button class="ctl small" id="nextBtn" title="Next" type="button">⏭</button><button id="ffBtn" class="ctrl-btn" type="button">⏩</button></div>
+<div class="controls" style="gap:16px"><button class="ctl small" id="shuffleBtn" title="Shuffle" type="button">🔀</button><button class="ctl small" id="repeatBtn" title="Repeat" type="button">🔁</button><button class="ctl small" id="rotateBtn" title="Rotate Video" type="button">🔄</button></div>
 </div>
 
-<div class="bottom-nav">
-<div class="nav-item active" id="musicTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>MUSIC</div>
-<div class="nav-item" id="videoTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg>VIDEO</div>
-<div class="nav-item" id="favTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>FAVS</div>
-<div class="nav-item" id="dbTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>DATA</div>
-<div class="nav-item" id="settingsTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>SETTINGS</div>
+<div class="bottom-nav" id="bottomNav">
+<div class="nav-item active" id="homeTabBtn">▶<span>Video</span></div>
+<div class="nav-item" id="libraryTabBtn">♫<span>Music</span></div>
+<div class="nav-item" id="searchTabBtn">🔍<span>Search</span></div>
+<div class="nav-item" id="settingsTabBtn">⚙<span>Settings</span></div>
 </div>
 
 <div id="nowScreen">
-<button class="close-btn" id="closeNow">✕</button>
+<button class="close-btn" id="closeNow" type="button">✕</button>
 <img id="nowCover" src="https://picsum.photos/300?1">
 <h2 id="nowTitle" style="margin:5px;text-align:center">No song</h2>
 <p id="nowArtist" style="color:#aaa;margin:0">-</p>
 <div class="big-eq"><span></span><span></span><span></span><span></span><span></span></div>
 <p style="font-size:13px;color:#aaa">Lyrics - type and it saves automatically</p>
 <textarea id="lyricsBox" placeholder="Paste lyrics here..."></textarea>
-<div class="controls" style="width:100%;margin-top:15px">
-<button class="ctl" id="nowPrev"></button>
-<button class="ctl main" id="nowPlay"></button>
-<button class="ctl" id="nowNext"></button>
-</div>
+<div class="controls" style="width:100%;margin-top:15px"><button class="ctl" id="nowPrev" type="button">⏮</button><button class="ctl main" id="nowPlay" type="button">▶</button><button class="ctl" id="nowNext" type="button">⏭</button></div>
 </div>
 <script src="dyna.js"></script>
+<script src="dyna-extra.js"></script>
+<script src="dyna-player.js"></script>
 </body>
 </html>
