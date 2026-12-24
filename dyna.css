@@ -898,3 +898,180 @@ body{ padding-bottom:100px; }
   display:flex; align-items:center; justify-content:center;
 }
 #homeTab .arc-subbar{ display:none; }
+
+/* Classic studio equaliser */
+.set-box:has(.eqBand){
+  display:grid; grid-template-columns:repeat(5,1fr); gap:12px 4px; padding:18px 10px;
+  border-radius:24px; color:#fff; border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(160deg,#23262b,#0c0d10) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.45);
+}
+.set-box:has(.eqBand) > b{ grid-column:1 / 4; align-self:center; letter-spacing:3px; text-transform:uppercase; font-size:13px; }
+.set-box:has(.eqBand) > select{ grid-column:4 / 6; min-width:0; border-radius:20px; }
+.set-box:has(.eqBand) > div{
+  position:relative; height:210px; margin:0 !important; border-radius:14px;
+  background:repeating-linear-gradient(transparent 0 17px, rgba(255,255,255,.07) 17px 18px), rgba(0,0,0,.35);
+}
+.set-box:has(.eqBand) small{
+  position:absolute; bottom:8px; left:0; width:100% !important;
+  text-align:center; font-size:11px; color:#9ca3af;
+}
+input.eqBand{
+  -webkit-appearance:none; appearance:none; position:absolute; left:50%; top:92px;
+  width:160px; height:30px; margin:0; background:transparent;
+  transform:translate(-50%,-50%) rotate(-90deg);
+}
+input.eqBand::-webkit-slider-runnable-track{
+  height:6px; border-radius:6px;
+  background:linear-gradient(90deg, var(--green), var(--cyan), var(--pink));
+  box-shadow:0 0 10px var(--green);
+}
+input.eqBand::-webkit-slider-thumb{
+  -webkit-appearance:none; width:16px; height:30px; margin-top:-12px; border-radius:4px;
+  background:linear-gradient(90deg,#f5f5f5 0 44%,#e0182d 44% 56%,#b8bcc2 56%);
+  box-shadow:0 3px 8px rgba(0,0,0,.6);
+}
+Edge lights on Now Playing */
+.playing #nowScreen::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:5;
+  border:3px solid var(--green);
+  box-shadow:inset 0 0 24px var(--green), inset 0 0 8px var(--cyan);
+  animation:edgeGlow 2s ease-in-out infinite alternate;
+}
+@keyframes edgeGlow{
+  from{ opacity:.45; }
+  to{ opacity:1; filter:hue-rotate(60deg) brightness(1.5); }
+}
+/* Edge lights on the video page */
+#vp::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:5;
+  border:3px solid var(--green);
+  box-shadow:inset 0 0 24px var(--green), inset 0 0 8px var(--cyan);
+  animation:edgeGlow 2s ease-in-out infinite alternate;
+}
+/* Stylish edge light buttons */
+#vp #vpUI #vpRotate + button{
+  font-size:22px; transition:.25s;
+  background:linear-gradient(135deg, var(--green), var(--cyan));
+  border-color:transparent; box-shadow:0 0 18px var(--green), 0 0 36px var(--cyan);
+}
+body.edge-off #vp #vpUI #vpRotate + button{
+  background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.2);
+  box-shadow:none; filter:grayscale(1); opacity:.65;
+}
+input#setEdge{
+  -webkit-appearance:none; appearance:none; position:relative; flex-shrink:0;
+  width:58px; height:32px; margin:0; border-radius:32px; background:#3a3d42;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.6); transition:.25s;
+}
+input#setEdge::after{
+  content:""; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%;
+  background:linear-gradient(#fff,#c9ccd1); box-shadow:0 2px 6px rgba(0,0,0,.5); transition:.25s;
+}
+input#setEdge:checked{ background:var(--green); box-shadow:0 0 16px var(--green); }
+input#setEdge:checked::after{ transform:translateX(26px); }
+/* Full-screen Now Playing */
+#nowScreen{ width:100vw !important; height:100% !important; max-width:none !important; margin:0 !important; border-radius:0 !important; }
+#nowScreen #np{
+  display:flex; flex-direction:column; max-width:none !important;
+  width:100% !important; min-height:100%; margin:0;
+}
+#nowScreen #npArt{
+  flex:1 1 0; width:100%; height:auto; min-height:220px;
+  max-height:none !important; aspect-ratio:auto !important; object-fit:cover;
+}
+#nowScreen #npPanel{ padding:18px 14px; }
+#nowScreen #npStrip{ flex-shrink:0; }
+
+/* Hide the old emoji icons */
+#nowScreen #nowPrev, #nowScreen #nowPlay, #nowScreen #nowNext{ font-size:0; }
+
+/* Remove lyrics */ 
+#lyricsBox, p:has(+ #lyricsBox){ display:none !important; }
+
+/* Show the whole cover, bigger back arrow */
+#nowScreen #npArt{ object-fit:contain !important; }
+#nowScreen #npBack{ font-size:40px; }
+
+/* Curved cover with shadow and edge lights */
+#nowScreen #npArt{
+  flex:0 0 auto !important; width:100% !important; height:auto !important; min-height:0;
+  aspect-ratio:1 !important; object-fit:cover !important; box-sizing:border-box;
+  margin:auto 0; border-radius:32px; border:3px solid rgba(255,255,255,.14);
+  box-shadow:0 22px 40px rgba(0,0,0,.75);
+}
+.playing #nowScreen #npArt, body.audio-on #nowScreen #npArt{
+  border-color:var(--green); animation:coverGlow 2s ease-in-out infinite alternate;
+}
+body.edge-off #nowScreen #npArt{ animation:none; border-color:rgba(255,255,255,.14); }
+@keyframes coverGlow{
+  from{ box-shadow:0 22px 40px rgba(0,0,0,.75), 0 0 10px var(--green); }
+  to{ box-shadow:0 22px 40px rgba(0,0,0,.75), 0 0 28px var(--green), 0 0 48px var(--cyan); }
+}
+/* Two chasing edge lights */
+@property --spin{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
+
+.playing #nowScreen::after, body.audio-on #nowScreen::after, #vp::after{
+  content:""; inset:0; pointer-events:none; box-sizing:border-box;
+  padding:9px; border:0 !important; box-shadow:none !important; opacity:1 !important;
+  background:conic-gradient(from var(--spin),
+    transparent 0deg, var(--green) 125deg, #fff 140deg, transparent 144deg,
+    transparent 180deg, var(--cyan) 305deg, #fff 320deg, transparent 324deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation:chase 3s linear infinite !important;
+}
+.playing #nowScreen::after, body.audio-on #nowScreen::after{ position:fixed; z-index:30; }
+#vp::after{ position:absolute; z-index:5; }
+@keyframes chase{ to{ --spin:360deg; } }
+
+/* Menu button level with the equaliser */
+#np #songBtn{
+  top:96px !important; left:26px !important;
+  width:54px; height:54px; padding:0;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* Modern video player */
+body #vp::after{ padding:4px; }
+body #vp #vpTop{ padding:18px 16px 44px; gap:12px; }
+body #vp #vpTitle{ font-size:15px; }
+body #vp #vpInfo{ opacity:.65; }
+body #vp #vpBottom{ display:flex; flex-direction:column; padding:56px 18px 22px; }
+body #vp #vpBottom > #vpSeek{ order:1; margin:0; height:18px; accent-color:var(--green); }
+body #vp #vpBottom > div:nth-of-type(1){ order:2; justify-content:space-between; margin:4px 0 12px; opacity:.75; }
+body #vp #vpBottom > div:nth-of-type(2){ order:3; justify-content:space-between; margin:0 0 18px; }
+body #vp #vpBottom > div:nth-of-type(3){ order:4; justify-content:center; gap:10px; margin:0; }
+
+body #vp #vpUI #vpBack, body #vp #vpUI #vpPrev, body #vp #vpUI #vpRew,
+body #vp #vpUI #vpFf, body #vp #vpUI #vpNext{
+  width:48px; height:48px; background:none; border:0; box-shadow:none;
+}
+body #vp #vpUI #vpBack{ font-size:26px; }
+body #vp #vpUI #vpPlay{ width:70px; height:70px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.5); }
+body #vp #vpUI #vpPlay::before{ background:#000; width:30px; height:30px; }
+
+body #vp #vpUI #vpAspect, body #vp #vpUI #vpRotate, body #vp #vpUI #vpRotate + button{
+  width:auto; height:40px; min-width:52px; padding:0 16px; border-radius:20px;
+  font-size:13px; font-weight:500; box-shadow:none;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.14);
+}
+body:not(.edge-off) #vp #vpUI #vpRotate + button{ border-color:var(--green); background:rgba(0,0,0,.45); }
+
+/* See-through control panel */
+body #vp #vpUI #vpBottom{ background:rgba(0,0,0,.25) !important; }
+
+/* Bigger side panel buttons */
+body #vp #vpUI #vpSide{ gap:8px; padding:7px; border-radius:32px; }
+body #vp #vpUI #vpSide button{ width:54px; height:54px; font-size:18px; }
+body #vp #vpPop{ right:86px; }
+body #vp #vpPop button{ font-size:16px; padding:14px; }
+
+/* Show the mini equaliser on the audio page */
+#nowScreen > #eqPage.mini{ display:block !important; }
+
+/* Show the queue on the audio page, same as video */
+#nowScreen > .qShade{ display:flex !important; }
+/* Audio queue fix */
+#nowScreen > .qShade:not(#np){ display:flex !important; }
