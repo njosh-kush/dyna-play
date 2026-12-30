@@ -1075,3 +1075,37 @@ body #vp #vpPop button{ font-size:16px; padding:14px; }
 #nowScreen > .qShade{ display:flex !important; }
 /* Audio queue fix */
 #nowScreen > .qShade:not(#np){ display:flex !important; }
+/* Light mode header */
+body.light .app-header{ background:#fff !important; border-bottom:1px solid #e3e3e3; }
+body.light .app-header .logo{ color:#0b1a10 !important; }
+body.light .app-header .logo span{ color:#0d8f36 !important; }
+body.light .app-header #menuBtn, body.light .app-header #hSearch{ color:#111 !important; }
+#splash{ background:#000 url(launch.jpg) center/contain no-repeat !important; }
+#splash img{ display:none; }
+/* Animated launch logo and words */
+#splash{ animation-delay:4s !important; }
+#splash .art{
+  position:relative; aspect-ratio:1040/2272; width:min(100vw, calc(100vh * 1040 / 2272));
+  background:url(launch.jpg) center/100% 100% no-repeat;
+}
+#wArt::before, #wArt::after, #splash .art::before, #splash .art::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:url(launch.jpg) center/100% 100% no-repeat;
+}
+#wArt::before, #splash .art::before{
+  -webkit-mask:radial-gradient(ellipse 34% 15.5% at 51.4% 33%, #000 72%, transparent 100%);
+  transform-origin:51.4% 33%; animation:dPulse 1.8s ease-in-out infinite;
+}
+#wArt::after, #splash .art::after{
+  -webkit-mask:radial-gradient(ellipse 56% 10% at 51% 58%, #000 72%, transparent 100%);
+  transform-origin:51% 58%; animation:wordGlow 1.8s ease-in-out .3s infinite;
+}
+@keyframes dPulse{ 50%{ transform:scale(1.12); filter:brightness(1.4); } }
+@keyframes wordGlow{ 50%{ transform:translateY(-10px) scale(1.06); filter:brightness(1.5); } }
+/* Fix Now Playing width */
+body #nowScreen{ align-items:stretch !important; padding:0 !important; overflow:hidden !important; }
+body #nowScreen #np{ width:100% !important; min-width:0; max-width:100% !important; overflow-x:hidden !important; box-sizing:border-box; }
+body #nowScreen #npTop{ grid-template-columns:40px 40px minmax(0,1fr) 40px; }
+body #nowScreen .brand img{ width:34px !important; height:34px; margin:0; border-radius:10px; flex-shrink:0; }
+body #nowScreen #npTop small{ display:none !important; }
+body #nowScreen .brand{ white-space:nowrap; font-size:16px; }

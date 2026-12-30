@@ -7,20 +7,31 @@
 <link rel="stylesheet" href="dyna.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
 <script src="dyna-db.js"></script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#021207">
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 </head>
 <body>
   
-  <div id="splash">
-  <img src="logo.jpg" alt="Dyna Play">
-</div>
+<div id="splash"><div class="art"></div></div>
 <style>
   #splash{ position:fixed; inset:0; z-index:20000; display:flex; align-items:center; justify-content:center;
-    background:radial-gradient(circle at 50% 40%, #0b5a2a, #010f08 75%);
-    animation:splashOut .5s ease 2s forwards; }
-  #splash img{ width:min(68vw,300px); border-radius:22%; box-shadow:0 20px 60px rgba(0,0,0,.55);
-    animation:logoIn .8s cubic-bezier(.2,1.4,.4,1) both; }
-  @keyframes logoIn{ from{ opacity:0; transform:scale(.6); } to{ opacity:1; transform:scale(1); } }
+    overflow:hidden; background:#000; animation:splashOut .5s ease 3s forwards; }
   @keyframes splashOut{ to{ opacity:0; visibility:hidden; } }
+  #splash .art{ position:relative; flex-shrink:0; width:min(100vw, calc(100vh * 1040 / 2272));
+    aspect-ratio:1040/2272; background:url(launch.jpg) center/100% 100% no-repeat; }
+  #splash .art::before, #wArt::before{ content:""; position:absolute; left:17%; top:19%; width:68%; height:28%;
+    border-radius:50%; pointer-events:none; mix-blend-mode:screen;
+    background:radial-gradient(closest-side, rgba(90,255,150,.55), transparent);
+    animation:dGlow 1.6s ease-in-out infinite alternate; }
+  #splash .art::after, #wArt::after{ content:""; position:absolute; left:10%; top:50%; width:80%; height:16%;
+    pointer-events:none; mix-blend-mode:screen;
+    background:linear-gradient(105deg, transparent 40%, rgba(150,255,190,.45) 50%, transparent 60%) no-repeat;
+    background-size:250% 100%; animation:shine 2s linear infinite; }
+  @keyframes dGlow{ from{ opacity:.2; transform:scale(.9); } to{ opacity:1; transform:scale(1.1); } }
+  @keyframes shine{ from{ background-position:100% 0; } to{ background-position:0 0; } }
 </style>
 
 <!-- TOP HEADER -->
@@ -163,5 +174,12 @@
 <script src="dyna.js"></script>
 <script src="dyna-extra.js"></script>
 <script src="dyna-player.js"></script>
+<script src="dyna-design.js"></script>
+<script src="dyna-library.js"></script>
+<script src="dyna-screens.js"></script>
+<script src="dyna-home.js"></script>
+<script src="dyna-polish.js"></script>
+<script src="dyna-launch.js"></script>
+<script src="dyna-settings.js"></script>
 </body>
 </html>

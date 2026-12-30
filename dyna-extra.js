@@ -1596,3 +1596,97 @@ window.addEventListener('load', function () {
     if (eq.classList.contains('mini')) close();
   });
 });
+
+/* Firebase login */
+window.addEventListener('load', async function () {
+  var drawer = $('drawer');
+  if (!drawer) return;
+
+  var config = {
+    apiKey:"AIzaSyAniFpfwSIFDJjwna9jkXwtfUdbPJTmM5E",
+    authDomain: "dyna-play.firebaseapp.com",
+    projectId:"dyna-play",
+    appId:"1:909273134556:web:4558721c44613232f1cb19",
+  };
+
+  var style = document.createElement('style');
+  style.textContent =
+    '#drawer{display:flex;flex-direction:column}#drawer>*{flex-shrink:0}' +
+    '#drawer #profileBtn{margin-top:auto;width:auto;align-self:flex-start;border:1px solid var(--green);border-radius:30px;padding:12px 18px}' +
+    '#authShade{position:fixed;inset:0;z-index:2100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.75)}' +
+    '#authBox{width:100%;max-width:340px;padding:22px;border-radius:24px;background:#10261a;color:#fff;text-align:center;border:1px solid var(--green)}' +
+    '#authBox input,#authBox button{width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border-radius:14px;border:0;font-size:16px;background:none;color:#ccc}' +
+    '#authBox input{background:#fff;color:#111}#authBox #authLogin{background:var(--green);color:#fff}';
+  document.head.appendChild(style);
+
+  var btn = document.createElement('button');
+  btn.id = 'profileBtn';
+  btn.textContent = '👤 Profile';
+  drawer.appendChild(btn);
+
+  var shade = document.createElement('div');
+  shade.id = 'authShade';
+  shade.innerHTML = '<div id="authBox"><h3 id="authTitle">Dyna Play account</h3>' +
+    '<div id="authForm"><input id="authName" placeholder="Username (for sign up)">' +
+    '<input id="authMail" type="email" placeholder="Email">' +
+    '<input id="authPass" type="password" placeholder="Password (6+ characters)">' +
+    '<button id="authLogin">Log in</button><button id="authSign">Create account</button>' +
+    '<button id="authForgot">Forgot password?</button></div>' +
+    '<button id="authOut">Log out</button><button id="authClose">Close</button></div>';
+  document.body.appendChild(shade);
+
+  btn.onclick = function () {
+    document.body.classList.remove('menu-open');
+    shade.style.display = 'flex';
+  };
+  $('authClose').onclick = function () { shade.style.display = 'none'; };
+  $('authOut').style.display = 'none';
+
+  try {
+    var base = 'https://www.gstatic.com/firebasejs/13.2.0/';
+    var core = await import(base + 'firebase-app.js');
+    var fb = await import(base + 'firebase-auth.js');
+    var auth = fb.getAuth(core.initializeApp(config));
+
+    function show(user) {
+      var name = user && (user.displayName || user.email);
+      btn.textContent = '👤 ' + (name || 'Profile');
+      $('authTitle').textContent = user ? 'Hi, ' + name : 'Dyna Play account';
+      $('authForm').style.display = user ? 'none' : '';
+      $('authOut').style.display = user ? '' : 'none';
+    }
+    fb.onAuthStateChanged(auth, show);
+
+    async function run(task) {
+      try {
+        await task($('authMail').value.trim(), $('authPass').value);
+      } catch (e) {
+        alert('Failed: ' + (e.code || e.message));
+      }
+    }
+
+    $('authLogin').onclick = function () {
+      run(async function (mail, pass) {
+        await fb.signInWithEmailAndPassword(auth, mail, pass);
+        $('authPass').value = '';
+      });
+    };
+    $('authSign').onclick = function () {
+      run(async function (mail, pass) {
+        var result = await fb.createUserWithEmailAndPassword(auth, mail, pass);
+        await fb.updateProfile(result.user, { displayName: $('authName').value.trim() });
+        $('authPass').value = '';
+        show(result.user);
+      });
+    };
+    $('authForgot').onclick = function () {
+      run(async function (mail) {
+        await fb.sendPasswordResetEmail(auth, mail);
+        alert('If that account exists, check your email for a reset link.');
+      });
+    };
+    $('authOut').onclick = function () { fb.signOut(auth); };
+  } catch (e) {
+    btn.textContent = '👤 Profile (offline)';
+  }
+});
